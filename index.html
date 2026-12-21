@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunot-bunot for Christmas Party</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Fredoka -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        'lilac-bg': '#F5F3FF',
+                        'royal-purple': '#4C1D95',
+                        'royal-light': '#6D28D9',
+                        'violet-accent': '#7C3AED',
+                        'lavender-soft': '#EDE9FE',
+                        'plum-dark': '#2E1065',
+                        'gold': '#F59E0B',
+                        'gold-light': '#FEF3C7',
+                        'silver-sparkle': '#E2E8F0',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Festive subtle purple & gold sparkle background pattern */
+        body {
+            background-color: #F5F3FF;
+            background-image: 
+                radial-gradient(rgba(124, 58, 237, 0.14) 1px, transparent 1px),
+                radial-gradient(rgba(245, 158, 11, 0.16) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* Gift Shake Animation */
+        @keyframes giftShake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            15% { transform: rotate(-10deg) scale(1.05); }
+            30% { transform: rotate(10deg) scale(1.08); }
+            45% { transform: rotate(-10deg) scale(1.08); }
+            60% { transform: rotate(10deg) scale(1.08); }
+            75% { transform: rotate(-5deg) scale(1.05); }
+        }
+        .animate-gift-shake {
+            animation: giftShake 0.75s ease-in-out infinite;
+        }
+
+        /* Reveal Pop Animation */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.85) translateY(15px); }
+            60% { opacity: 1; transform: scale(1.03) translateY(-4px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop-in {
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Floating Confetti / Sparkles */
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: fixed;
+            top: -20px;
+            z-index: 60;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        /* Custom sleek scrollbar for searchable list */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #EDE9FE;
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #7C3AED;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col justify-between antialiased selection:bg-violet-accent selection:text-white">
+
+    <!-- Top Festive Purple & Gold Gradient Bar -->
+    <div class="w-full h-2.5 bg-gradient-to-r from-plum-dark via-violet-accent to-gold"></div>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex flex-col items-center px-4 py-6 sm:py-9 w-full max-w-2xl mx-auto">
+        
+        <!-- Header Logo & Title -->
+        <header class="text-center mb-5 w-full relative">
+            <!-- Discreet Admin Lock Button -->
+            <button 
+                onclick="openAdminModal()" 
+                title="Organizer Admin"
+                class="absolute right-0 top-0 p-2.5 rounded-2xl bg-white/80 hover:bg-lavender-soft text-royal-purple border border-violet-200 shadow-sm transition active:scale-95"
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+            </button>
+
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-royal-light to-plum-dark text-white shadow-lg shadow-royal-purple/30 mb-3 border-2 border-gold transform hover:rotate-6 transition cursor-pointer" onclick="goBackToSearch()">
+                <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                    <rect x="2" y="7" width="20" height="5"></rect>
+                    <line x1="12" y1="22" x2="12" y2="7"></line>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                </svg>
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-plum-dark tracking-tight">
+                Bunot-bunot <span class="text-violet-accent">for Christmas Party</span>
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 mt-1 font-medium">
+                Remote Secret Santa — No need magkita face-to-face!
+            </p>
+
+            <!-- Suggested Gift Theme Banner -->
+            <div class="mt-4 bg-gradient-to-r from-royal-purple via-royal-light to-royal-purple text-white rounded-2xl px-4 py-3 shadow-md border border-gold/60 inline-flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 max-w-full">
+                <span class="bg-gold text-plum-dark text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full shrink-0">SUGGESTED GIFT THEME</span>
+                <span class="font-display font-semibold text-sm sm:text-base tracking-wide">Serving Essentials</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1.5">
+                (e.g., white t-shirt, palda, pants, black shoes, medjas, hair spray, hair net, etc.)
+            </p>
+        </header>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="w-full bg-white/95 backdrop-blur rounded-3xl p-8 shadow-xl border border-violet-200 text-center hidden">
+            <div class="inline-block animate-spin rounded-full h-10 w-10 border-4 border-lavender-soft border-t-royal-purple mb-3"></div>
+            <p id="loading-text" class="text-royal-purple font-semibold">Connecting to Santa's purple bowl...</p>
+        </div>
+
+        <!-- VIEW 1: PARTICIPANT SEARCH & SELECT -->
+        <section id="view-search" class="w-full space-y-4">
+            <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-xl shadow-royal-purple/10 border-2 border-violet-200">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-plum-dark">Kinsa ka? (Find Your Name)</h2>
+                    <span id="draw-progress-pill" class="text-xs font-bold bg-lavender-soft text-royal-purple px-3 py-1 rounded-full shrink-0">0 / 78 Drawn</span>
+                </div>
+                <p class="text-sm text-slate-600 mb-4">I-search o pilia imong pangalan sa ubos aron makabunot na ka.</p>
+
+                <!-- Search Input -->
+                <div class="relative mb-3">
+                    <svg class="w-5 h-5 text-violet-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="search-participant-input" 
+                        oninput="renderParticipantList()"
+                        placeholder="Type your name to search (e.g., Juan, Maria)..."
+                        class="w-full pl-11 pr-4 py-3 rounded-2xl border-2 border-violet-200 bg-lilac-bg/50 focus:bg-white focus:border-royal-light focus:ring-2 focus:ring-violet-accent/20 outline-none transition font-medium"
+                    />
+                </div>
+
+                <!-- Scrollable Participant List -->
+                <div id="participant-list-container" class="max-h-80 overflow-y-auto custom-scroll space-y-1.5 pr-1">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: PARTICIPANT PIN GATE -->
+        <section id="view-pin" class="w-full hidden">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-royal-purple/10 border-2 border-violet-200 text-center">
+                <button onclick="goBackToSearch()" class="float-left text-xs font-bold text-slate-400 hover:text-royal-purple transition">← Back</button>
+                <div class="w-14 h-14 bg-lavender-soft text-royal-purple rounded-2xl flex items-center justify-center mx-auto mb-3 border border-violet-200">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </div>
+                <h2 id="pin-view-name" class="font-display text-2xl font-bold text-plum-dark break-words">Name</h2>
+                <p id="pin-view-subtitle" class="text-sm text-slate-600 mt-1 mb-5">Set an optional 4-digit PIN para walay lain maka-lili kung kinsa imong nabunotan!</p>
+
+                <div class="max-w-xs mx-auto space-y-4">
+                    <input 
+                        type="password" 
+                        id="input-personal-pin" 
+                        inputmode="numeric" 
+                        maxlength="4" 
+                        placeholder="••••"
+                        class="w-full text-center tracking-[0.5em] font-display text-2xl px-4 py-3.5 rounded-2xl border-2 border-violet-200 focus:border-royal-light outline-none bg-lilac-bg/50 focus:bg-white"
+                    />
+                    <button 
+                        onclick="handlePersonalPinSubmit()" 
+                        id="btn-pin-submit"
+                        class="w-full bg-gradient-to-r from-royal-purple to-violet-accent hover:from-plum-dark hover:to-royal-purple active:scale-95 text-white font-display font-bold text-lg py-3.5 rounded-2xl shadow-lg shadow-royal-purple/25 border border-gold/40 transition"
+                    >
+                        Continue to Bunot →
+                    </button>
+                    <p id="pin-skip-note" class="text-xs text-slate-400">Leave blank if you don't want a personal PIN.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: PARTICIPANT BUNOT & REVEAL -->
+        <section id="view-bunot" class="w-full hidden">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-royal-purple/10 border-2 border-gold/60 text-center">
+                <p class="text-xs font-bold text-violet-accent uppercase tracking-widest mb-1">Welcome,</p>
+                <h2 id="bunot-user-name" class="font-display text-xl sm:text-2xl font-bold text-plum-dark mb-4">Participant</h2>
+
+                <!-- Before Reveal State -->
+                <div id="bunot-before-reveal" class="py-3">
+                    <h3 class="font-display text-2xl font-bold text-royal-purple mb-2">Andam na ka?</h3>
+                    <p class="text-sm text-slate-600 mb-6">I-tap ang purple gift box sa ubos aron makita kinsa imong nabunotan!</p>
+                    
+                    <button 
+                        onclick="triggerBunotReveal()" 
+                        id="btn-gift-box"
+                        class="mx-auto w-44 h-44 bg-gradient-to-br from-royal-light via-royal-purple to-plum-dark rounded-3xl shadow-2xl shadow-royal-purple/40 border-4 border-gold flex flex-col items-center justify-center text-white hover:scale-105 active:scale-95 transition cursor-pointer"
+                    >
+                        <svg class="w-14 h-14 mb-2 drop-shadow text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                            <rect x="2" y="7" width="20" height="5"></rect>
+                            <line x1="12" y1="22" x2="12" y2="7"></line>
+                            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                        </svg>
+                        <span class="font-display font-bold text-lg tracking-wide text-gold-light">BUNOT NA!</span>
+                    </button>
+                </div>
+
+                <!-- After Reveal State -->
+                <div id="bunot-after-reveal" class="hidden animate-pop-in">
+                    <div class="inline-block bg-gold-light text-plum-dark font-bold text-xs px-3.5 py-1 rounded-full mb-3 uppercase tracking-widest border border-gold/50">
+                        Your Secret Santa Pick
+                    </div>
+                    <p class="text-sm text-slate-500 font-medium">Palitan nimo og <strong>Serving Essentials</strong> gift si:</p>
+                    <div class="my-4 py-6 px-4 bg-gradient-to-br from-lilac-bg to-lavender-soft rounded-3xl border-2 border-dashed border-royal-light shadow-inner">
+                        <div id="reveal-receiver-name" class="font-display text-3xl sm:text-4xl font-bold text-royal-purple break-words">---</div>
+                    </div>
+
+                    <!-- Receiver's Live Wishlist -->
+                    <div class="text-left bg-royal-purple/5 border border-royal-purple/20 rounded-2xl p-4 mb-6">
+                        <div class="flex items-center gap-2 text-royal-purple font-bold text-sm mb-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                            <span>Wishlist ni <span id="reveal-receiver-short"></span>:</span>
+                        </div>
+                        <p id="reveal-receiver-wishlist" class="text-slate-700 text-sm italic">Wala pa siyay gi-add nga wishlist. Suggested gift: Serving Essentials (white t-shirt, palda, pants, black shoes, medjas, hair spray, hair net, etc.).</p>
+                    </div>
+
+                    <!-- My Own Wishlist Section -->
+                    <div class="border-t border-violet-100 pt-5 text-left">
+                        <label class="block text-sm font-bold text-plum-dark mb-1">Imong Wishlist (Para sa imong Secret Santa)</label>
+                        <p class="text-xs text-slate-500 mb-2">Isulat diri kung unsa nga serving essentials o size/color imong gusto madawat:</p>
+                        <textarea 
+                            id="input-my-wishlist" 
+                            rows="3" 
+                            placeholder="e.g., White t-shirt (Medium), medjas, hair spray, hair net, black shoes, pants, palda"
+                            class="w-full px-4 py-3 rounded-2xl border-2 border-violet-200 focus:border-royal-light outline-none text-sm mb-3 bg-lilac-bg/40 focus:bg-white transition"
+                        ></textarea>
+                        <button 
+                            onclick="saveMyWishlist()"
+                            class="w-full bg-royal-purple hover:bg-plum-dark active:scale-95 text-white font-display font-semibold py-3 rounded-2xl text-sm shadow-md transition"
+                        >
+                            Save My Wishlist
+                        </button>
+                    </div>
+                </div>
+
+                <button onclick="goBackToSearch()" class="mt-6 text-xs font-bold text-slate-400 hover:text-royal-purple underline transition">
+                    Switch name / Back to list
+                </button>
+            </div>
+        </section>
+
+        <!-- VIEW 4: ADMIN PANEL (Only unlocked via Master PIN) -->
+        <section id="view-admin" class="w-full hidden space-y-5">
+            <div class="bg-plum-dark text-white rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-gold flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="inline-block bg-gold text-plum-dark text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full mb-1">Organizer Only</span>
+                    <h2 class="font-display text-2xl font-bold">Admin Control Panel</h2>
+                    <p class="text-xs text-violet-200 mt-0.5">Manage the 78 participants, draw shuffle, and status.</p>
+                </div>
+                <button onclick="closeAdminPanel()" class="bg-white/15 hover:bg-white/25 text-white text-sm font-semibold px-4 py-2 rounded-xl transition">
+                    Exit Admin
+                </button>
+            </div>
+
+            <!-- Admin Quick Actions -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-violet-200 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button onclick="adminShuffleDraw()" class="bg-gradient-to-r from-royal-purple to-violet-accent hover:from-plum-dark hover:to-royal-purple text-white font-display font-bold py-3.5 px-4 rounded-2xl shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        <span>Shuffle / Reset All Draws</span>
+                    </button>
+                    <button onclick="copyInviteMessage()" class="bg-lavender-soft hover:bg-violet-200 text-royal-purple font-display font-bold py-3.5 px-4 rounded-2xl border border-violet-300 transition active:scale-95 flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                        </svg>
+                        <span>Copy Group Invite Link</span>
+                    </button>
+                </div>
+
+                <!-- Show/Hide Pairings Toggle -->
+                <div class="pt-3 border-t border-violet-100 flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-bold text-plum-dark">Show Secret Pairings</p>
+                        <p class="text-xs text-slate-500">Toggle to reveal who drew whom (keep off to stay surprised!).</p>
+                    </div>
+                    <button 
+                        id="btn-toggle-pairings" 
+                        onclick="toggleAdminPairings()"
+                        class="bg-slate-200 text-slate-700 font-bold text-xs px-4 py-2 rounded-full transition"
+                    >
+                        Hidden
+                    </button>
+                </div>
+            </div>
+
+            <!-- Participants Status Table -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-violet-200">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-display text-lg font-bold text-plum-dark">Participant Status (78)</h3>
+                    <span id="admin-drawn-summary" class="text-xs font-bold bg-lavender-soft text-royal-purple px-3 py-1 rounded-full">0 Drawn</span>
+                </div>
+                <div id="admin-participants-list" class="max-h-96 overflow-y-auto custom-scroll divide-y divide-violet-100 pr-1">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Admin PIN Modal (Never displays or hints the actual PIN) -->
+    <div id="modal-admin-pin" class="fixed inset-0 bg-plum-dark/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl border-2 border-gold text-center animate-pop-in">
+            <div class="w-12 h-12 bg-lavender-soft text-royal-purple rounded-2xl flex items-center justify-center mx-auto mb-3 border border-violet-200">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-plum-dark">Organizer Access</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Enter your master PIN to open the Admin Panel.</p>
+            <input 
+                type="password" 
+                id="input-admin-pin" 
+                inputmode="numeric" 
+                placeholder="Enter PIN"
+                onkeydown="if(event.key==='Enter') verifyAdminPin()"
+                class="w-full text-center tracking-[0.4em] font-display text-xl px-4 py-3 rounded-2xl border-2 border-violet-200 focus:border-royal-light outline-none bg-lilac-bg/50 focus:bg-white mb-4"
+            />
+            <div class="flex gap-2">
+                <button onclick="closeAdminModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-sm transition">Cancel</button>
+                <button onclick="verifyAdminPin()" class="flex-1 bg-royal-purple hover:bg-plum-dark text-white font-display font-bold py-2.5 rounded-xl text-sm transition">Unlock</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert/confirm!) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-plum-dark text-white px-5 py-3 rounded-2xl shadow-2xl border border-gold flex items-center gap-2 z-50 transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+        <span id="toast-message" class="text-sm font-semibold">Notification</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-5 text-xs text-slate-500 px-4">
+        Suggested Theme: <strong class="text-royal-purple">Serving Essentials</strong> • <strong>Bunot-bunot for Christmas Party</strong>
+    </footer>
+
+    <!-- Firebase SDK & App Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Pre-loaded 78 Participants List
+        const PARTICIPANTS = [
+            "Jay Cyrus M. Abaster",
+            "Jhovany O. Aceberos",
+            "Janice M. Achas",
+            "Steven V. Acompañado Jr.",
+            "Leandro E. Aller Jr.",
+            "Sheila Alqueno",
+            "Sheillo B. Alqueno",
+            "Kristel Marie D. Bahunsua",
+            "Faulynn Mae Baisac",
+            "Janine M. Balolong",
+            "Gail Lorrainne Basio",
+            "Ianna Kate M. Bendulo",
+            "Rowena Mae Bucani Beni",
+            "Aisha C. Binaton",
+            "Norman Gonzaga Biton",
+            "Ivan G. Bruno",
+            "Ulysses E. Bruno",
+            "Carl Paul E. Bucani",
+            "David E. Bucani",
+            "Mark Deo E. Bucani",
+            "Joy Pebe M. Busgano",
+            "Angelica H. Cabasag",
+            "Cheyne Mark L. Cabilin",
+            "Cevrian Brent E. Cañada",
+            "Mae Jade Princess V. Canubas",
+            "Veatrix Princess S. Castillano",
+            "Stephanie Nicole N. Celocia",
+            "Hezekia Janine A. Darondos",
+            "Norlan John N. Diasana",
+            "Mekyle Duga",
+            "Jeciel G. Elizalde",
+            "Jennifer Escol",
+            "Althea Yollymie Cereckhit Florendo Gino",
+            "John Michaelangelo Raphael M. Guiñeta",
+            "Amiel Brylle A. Hindang",
+            "Meagan Lois Jonia",
+            "Katherine Joy C. Lapiz",
+            "Alyssa Carmella O. Latorre",
+            "Margareth Kyle A. Limpangog",
+            "Ronald Jay T. Llanos",
+            "Jamielyn P. Lopez",
+            "Mark Gil N. Luchavez",
+            "Cheska Kate A. Mangas",
+            "Jerald Manguilimotan",
+            "Ivan Rey Marabiles",
+            "Rockie Franzeil Z. Maramba",
+            "Honey Yuri C. Marcellana",
+            "Mark Vincent Pacomo Mariano",
+            "Aryana P. Merida",
+            "Tahanon Samano Montecellanos",
+            "Johnder Armero Morales",
+            "Princess B. Muaña",
+            "Heart Chiskaye R. Nemenio",
+            "Jackson S. Ningasca",
+            "Kenneth G. Nupat",
+            "Leonilo A. Ortizano",
+            "Andrea Cadiz Pabia",
+            "Kyla Samantha L. Paeldin",
+            "Myka Jewel Miche N. Pama",
+            "Selena Charice N. Pama",
+            "Shirley Rozylle Lao Pormento",
+            "Rhea Gen P. Prado",
+            "Celirino L. Rabago Jr.",
+            "Wynnz Marrionne L. Regidor",
+            "Johann Carl A. Rodrigo",
+            "Louie Jhay Saljay",
+            "Daniella R. Samsaman",
+            "Juanna Marie C. Saratan",
+            "Jules David C. Saratan",
+            "Vil Miles Pajarillo Sinday",
+            "Julia Mhae D. Sumbo",
+            "Dominic R. Tajores",
+            "John Denver A. Tripoli",
+            "Leighnad Enree O. Ulvinar",
+            "Nikki Gil Competente Villadares",
+            "Arestales, Khyla",
+            "Baldo, Trizza Key",
+            "Coliao, Jay Jomari Kent"
+        ];
+
+        // Master Admin PIN (Checked silently; never rendered in UI)
+        const MASTER_ADMIN_PIN = "071796";
+
+        // Environment Config
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'bunot-na-purple-78';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const ROOM_DOC_ID = 'main_exchange_gift_2026';
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let roomDocRef = null;
+
+        // Live Room State
+        let roomData = {
+            participants: PARTICIPANTS,
+            assignments: {},
+            revealed: {},
+            pins: {},
+            wishlists: {}
+        };
+
+        let selectedParticipant = null;
+        let adminShowPairings = false;
+
+        // Derangement Shuffle (Guarantees no one draws themselves)
+        function generateDerangement(names) {
+            const n = names.length;
+            let receivers = [...names];
+            let valid = false;
+            let attempts = 0;
+
+            while (!valid && attempts < 1000) {
+                attempts++;
+                for (let i = n - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [receivers[i], receivers[j]] = [receivers[j], receivers[i]];
+                }
+                valid = true;
+                for (let i = 0; i < n; i++) {
+                    if (names[i] === receivers[i]) {
+                        valid = false;
+                        break;
+                    }
+                }
+            }
+            if (!valid) {
+                receivers = [...names];
+                receivers.push(receivers.shift());
+            }
+
+            const assignments = {};
+            for (let i = 0; i < n; i++) {
+                assignments[names[i]] = receivers[i];
+            }
+            return assignments;
+        }
+
+        // Initialize Firebase & Real-Time Sync
+        async function initApp() {
+            renderParticipantList();
+
+            if (!firebaseConfig) {
+                // Offline fallback mode
+                roomData.assignments = generateDerangement(PARTICIPANTS);
+                updateDrawProgress();
+                return;
+            }
+
+            setLoading(true, "Syncing with Santa's purple bowl...");
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                roomDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'exchange_rooms', ROOM_DOC_ID);
+
+                onSnapshot(roomDocRef, async (snap) => {
+                    if (!snap.exists()) {
+                        // First time initialization with fair random derangement
+                        const initialPayload = {
+                            participants: PARTICIPANTS,
+                            assignments: generateDerangement(PARTICIPANTS),
+                            revealed: {},
+                            pins: {},
+                            wishlists: {},
+                            updatedAt: new Date().toISOString()
+                        };
+                        await setDoc(roomDocRef, initialPayload);
+                        roomData = initialPayload;
+                    } else {
+                        roomData = snap.data();
+                    }
+                    setLoading(false);
+                    updateDrawProgress();
+                    renderParticipantList();
+                    if (!document.getElementById('view-admin').classList.contains('hidden')) {
+                        renderAdminList();
+                    }
+                    if (selectedParticipant && !document.getElementById('bunot-after-reveal').classList.contains('hidden')) {
+                        refreshRevealWishlist();
+                    }
+                }, (error) => {
+                    console.error("Snapshot error:", error);
+                    setLoading(false);
+                    showToast("Sync error. Please refresh.");
+                });
+            } catch (err) {
+                console.error("Init error:", err);
+                setLoading(false);
+                showToast("Could not connect to server.");
+            }
+        }
+
+        function setLoading(isLoading, text = "Loading...") {
+            const overlay = document.getElementById('loading-overlay');
+            document.getElementById('loading-text').textContent = text;
+            if (isLoading) {
+                overlay.classList.remove('hidden');
+            } else {
+                overlay.classList.add('hidden');
+            }
+        }
+
+        window.showToast = function(message, icon = "✅") {
+        window.showToast = function(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 3000);
+        };
+
+        function showView(viewId) {
+            ['view-search', 'view-pin', 'view-bunot', 'view-admin'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.goBackToSearch = function() {
+            selectedParticipant = null;
+            document.getElementById('input-personal-pin').value = '';
+            showView('view-search');
+        };
+
+        function updateDrawProgress() {
+            const total = PARTICIPANTS.length;
+            const drawnCount = Object.values(roomData.revealed || {}).filter(Boolean).length;
+            document.getElementById('draw-progress-pill').textContent = `${drawnCount} / ${total} Drawn`;
+            document.getElementById('admin-drawn-summary').textContent = `${drawnCount} / ${total} Drawn`;
+        }
+
+        window.renderParticipantList = function() {
+            const query = (document.getElementById('search-participant-input').value || '').trim().toLowerCase();
+            const container = document.getElementById('participant-list-container');
+            container.innerHTML = '';
+
+            const filtered = PARTICIPANTS.filter(name => name.toLowerCase().includes(query));
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-6 text-sm text-slate-400">No matching name found.</div>`;
+                return;
+            }
+
+            filtered.forEach(name => {
+                const isDrawn = roomData.revealed && roomData.revealed[name];
+                const hasPin = roomData.pins && roomData.pins[name];
+                const btn = document.createElement('button');
+                btn.onclick = () => selectParticipant(name);
+                btn.className = "w-full text-left px-4 py-3 rounded-2xl border border-violet-100 hover:border-royal-light bg-lilac-bg/40 hover:bg-lavender-soft transition flex items-center justify-between gap-2 group";
+                btn.innerHTML = `
+                    <span class="font-semibold text-sm sm:text-base text-slate-800 group-hover:text-plum-dark truncate">${name}</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        ${hasPin ? '<span class="text-[10px] font-bold bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded" title="PIN Protected">PIN</span>' : ''}
+                        ${isDrawn 
+                            ? '<span class="text-[11px] font-bold bg-royal-purple/10 text-royal-purple px-2 py-0.5 rounded-full">Drawn</span>' 
+                            : '<span class="text-[11px] font-bold bg-gold-light text-plum-dark px-2 py-0.5 rounded-full">Tap to draw</span>'}
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+        };
+
+        function selectParticipant(name) {
+            selectedParticipant = name;
+            const existingPin = roomData.pins && roomData.pins[name];
+            const pinInput = document.getElementById('input-personal-pin');
+            pinInput.value = '';
+
+            document.getElementById('pin-view-name').textContent = name;
+            if (existingPin) {
+                document.getElementById('pin-view-subtitle').textContent = "Protected ni nga name. I-enter imong personal 4-digit PIN aron ma-open.";
+                document.getElementById('pin-skip-note').classList.add('hidden');
+            } else {
+                document.getElementById('pin-view-subtitle').textContent = "Set an optional 4-digit PIN para walay lain maka-lili kung kinsa imong nabunotan!";
+                document.getElementById('pin-skip-note').classList.remove('hidden');
+            }
+            showView('view-pin');
+        }
+
+        window.handlePersonalPinSubmit = async function() {
+            if (!selectedParticipant) return;
+            const enteredPin = document.getElementById('input-personal-pin').value.trim();
+            const existingPin = roomData.pins && roomData.pins[selectedParticipant];
+
+            if (existingPin) {
+                if (enteredPin !== existingPin) {
+                    showToast("Wrong PIN! Try again.");
+                    return;
+                }
+            } else if (enteredPin.length > 0) {
+                if (enteredPin.length !== 4 || !/^\d{4}$/.test(enteredPin)) {
+                    showToast("PIN must be exactly 4 digits.");
+                    return;
+                }
+                const updatedPins = { ...(roomData.pins || {}), [selectedParticipant]: enteredPin };
+                roomData.pins = updatedPins;
+                if (roomDocRef) {
+                    await updateDoc(roomDocRef, { pins: updatedPins });
+                }
+                showToast("Personal PIN saved!");
+            }
+            } else if (enteredPin.length > 0) {
+                if (enteredPin.length !== 4 || !/^\d{4}$/.test(enteredPin)) {
+                    showToast("PIN must be exactly 4 digits.", "⚠️");
+                    return;
+                }
+                const updatedPins = { ...(roomData.pins || {}), [selectedParticipant]: enteredPin };
+                roomData.pins = updatedPins;
+                if (roomDocRef) {
+                    await updateDoc(roomDocRef, { pins: updatedPins });
+                }
+                showToast("Personal PIN saved!", "🔒");
+            }
+
+            openBunotView();
+        };
+
+        function openBunotView() {
+            document.getElementById('bunot-user-name').textContent = selectedParticipant;
+            const isAlreadyDrawn = roomData.revealed && roomData.revealed[selectedParticipant];
+            if (isAlreadyDrawn) {
+                showRevealContent();
+            } else {
+                el.textContent = "Wala pa siyay gi-add nga wishlist. Suggested gift: Serving Essentials (white t-shirt, palda, pants, black shoes, medjas, hair spray, hair net, etc.).";
+                el.classList.add('italic', 'text-slate-500');
+                el.classList.remove('font-semibold', 'text-royal-purple');
+            }
+        }
+
+        window.saveMyWishlist = async function() {
+            if (!selectedParticipant) return;
+            const text = document.getElementById('input-my-wishlist').value.trim();
+            const updatedWishlists = { ...(roomData.wishlists || {}), [selectedParticipant]: text };
+            roomData.wishlists = updatedWishlists;
+            if (roomDocRef) {
+                await updateDoc(roomDocRef, { wishlists: updatedWishlists });
+            }
+            showToast("Wishlist saved! Makita na ni sa imong Secret Santa.");
+        };
+
+        function showRevealContent() {
+            const receiver = (roomData.assignments && roomData.assignments[selectedParticipant]) || "---";
+            document.getElementById('bunot-before-reveal').classList.add('hidden');
+            document.getElementById('bunot-after-reveal').classList.remove('hidden');
+            document.getElementById('reveal-receiver-name').textContent = receiver;
+            document.getElementById('reveal-receiver-short').textContent = receiver;
+            document.getElementById('input-my-wishlist').value = (roomData.wishlists && roomData.wishlists[selectedParticipant]) || '';
+            refreshRevealWishlist();
+        }
+
+        function refreshRevealWishlist() {
+            const receiver = (roomData.assignments && roomData.assignments[selectedParticipant]) || '';
+            const wishlistText = (roomData.wishlists && roomData.wishlists[receiver]) || '';
+            const el = document.getElementById('reveal-receiver-wishlist');
+            if (wishlistText.trim()) {
+                el.textContent = `"${wishlistText}"`;
+                el.classList.remove('italic', 'text-slate-500');
+                el.classList.add('font-semibold', 'text-royal-purple');
+            } else {
+                el.textContent = "Wala pa siyay gi-add nga wishlist. Suggested gift: Serving Essentials (trays, bowls, pitchers, mugs, etc.).";
+                el.classList.add('italic', 'text-slate-500');
+                el.classList.remove('font-semibold', 'text-royal-purple');
+            }
+        }
+
+        window.saveMyWishlist = async function() {
+            if (!selectedParticipant) return;
+            const text = document.getElementById('input-my-wishlist').value.trim();
+            const updatedWishlists = { ...(roomData.wishlists || {}), [selectedParticipant]: text };
+            roomData.wishlists = updatedWishlists;
+            if (roomDocRef) {
+                await updateDoc(roomDocRef, { wishlists: updatedWishlists });
+            }
+            showToast("Wishlist saved! Makita na ni sa imong Secret Santa.", "💜");
+        };
+
+        // --- ADMIN PANEL CONTROLS ---
+        window.openAdminModal = function() {
+            document.getElementById('input-admin-pin').value = '';
+            document.getElementById('modal-admin-pin').classList.remove('hidden');
+            document.getElementById('input-admin-pin').focus();
+        };
+
+        window.closeAdminModal = function() {
+            document.getElementById('modal-admin-pin').classList.add('hidden');
+        };
+
+        window.verifyAdminPin = function() {
+            const entered = document.getElementById('input-admin-pin').value.trim();
+            if (entered === MASTER_ADMIN_PIN) {
+                closeAdminModal();
+                renderAdminList();
+                showView('view-admin');
+            } else {
+                showToast("Incorrect organizer PIN.");
+                document.getElementById('input-admin-pin').value = '';
+            }
+        };
+
+        window.closeAdminPanel = function() {
+            adminShowPairings = false;
+            document.getElementById('btn-toggle-pairings').textContent = 'Hidden';
+            document.getElementById('btn-toggle-pairings').className = 'bg-slate-200 text-slate-700 font-bold text-xs px-4 py-2 rounded-full transition';
+            showView('view-search');
+        };
+
+        window.toggleAdminPairings = function() {
+            adminShowPairings = !adminShowPairings;
+            const btn = document.getElementById('btn-toggle-pairings');
+            if (adminShowPairings) {
+                btn.textContent = 'Visible';
+                btn.className = 'bg-royal-purple text-white font-bold text-xs px-4 py-2 rounded-full transition';
+            } else {
+                btn.textContent = 'Hidden';
+                btn.className = 'bg-slate-200 text-slate-700 font-bold text-xs px-4 py-2 rounded-full transition';
+            }
+            renderAdminList();
+        };
+
+        window.adminShuffleDraw = async function() {
+            const newAssignments = generateDerangement(PARTICIPANTS);
+            const resetData = {
+                participants: PARTICIPANTS,
+                assignments: newAssignments,
+                revealed: {},
+                pins: {},
+                wishlists: roomData.wishlists || {},
+                updatedAt: new Date().toISOString()
+            };
+            roomData = resetData;
+            if (roomDocRef) {
+                await setDoc(roomDocRef, resetData);
+            }
+            renderAdminList();
+            updateDrawProgress();
+            showToast("All 78 participants re-shuffled fairly!");
+        };
+
+        window.adminResetSingleParticipant = async function(name) {
+            const updatedRevealed = { ...(roomData.revealed || {}) };
+            const updatedPins = { ...(roomData.pins || {}) };
+            delete updatedRevealed[name];
+            delete updatedPins[name];
+            roomData.revealed = updatedRevealed;
+            roomData.pins = updatedPins;
+            if (roomDocRef) {
+                await updateDoc(roomDocRef, { revealed: updatedRevealed, pins: updatedPins });
+            }
+            renderAdminList();
+            updateDrawProgress();
+            showToast(`Reset draw for ${name}`);
+        };
+
+        window.adminResetSingleParticipant = async function(name) {
+            const updatedRevealed = { ...(roomData.revealed || {}) };
+            const updatedPins = { ...(roomData.pins || {}) };
+            delete updatedRevealed[name];
+            delete updatedPins[name];
+            roomData.revealed = updatedRevealed;
+            roomData.pins = updatedPins;
+            if (roomDocRef) {
+                await updateDoc(roomDocRef, { revealed: updatedRevealed, pins: updatedPins });
+            }
+            renderAdminList();
+            updateDrawProgress();
+            showToast(`Reset draw for ${name}`, "🔄");
+        };
+
+        window.renderAdminList = function() {
+            const container = document.getElementById('admin-participants-list');
+            container.innerHTML = '';
+
+            PARTICIPANTS.forEach((name, idx) => {
+                const isDrawn = roomData.revealed && roomData.revealed[name];
+                const target = (roomData.assignments && roomData.assignments[name]) || '—';
+                const row = document.createElement('div');
+                row.className = "py-3 flex flex-wrap items-center justify-between gap-2 text-sm";
+                row.innerHTML = `
+                    <div class="min-w-0 flex-1">
+                        <div class="font-semibold text-slate-800 truncate">${idx + 1}. ${name}</div>
+                        ${adminShowPairings ? `<div class="text-xs text-royal-purple font-medium mt-0.5">→ Picked: <strong>${target}</strong></div>` : ''}
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        ${isDrawn 
+                            ? `<span class="text-[11px] font-bold bg-royal-purple text-white px-2.5 py-0.5 rounded-full">Drawn</span>
+                               <button onclick="adminResetSingleParticipant('${name.replace(/'/g, "\\'")}')" class="text-[11px] font-bold text-slate-500 hover:text-royal-purple underline">Reset</button>` 
+                            : `<span class="text-[11px] font-bold bg-slate-100 text-slate-500 px-2.5 py-0.5 rounded-full">Pending</span>`}
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        };
+
+        window.copyInviteMessage = function() {
+            const msg = `Bunot-bunot for Christmas Party\nSuggested Gift Theme: Serving Essentials (white t-shirt, palda, pants, black shoes, medjas, hair spray, hair net, etc.)\n\nPara makabunot na ka remotely (no need magkita face-to-face!), abrihi ang site, pangitaa imong pangalan, ug i-add pud imong wishlist!\n${window.location.href}`;
+            const temp = document.createElement('textarea');
+            temp.value = msg;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast("Invite message copied! Paste sa inyong GC.");
+            } catch (err) {
+                showToast("Could not copy automatically.");
+            }
+            document.body.removeChild(temp);
+        };
+
+        // Purple, Lavender & Gold Sparkle Confetti
+        function launchConfetti() {
+            const colors = ['#4C1D95', '#7C3AED', '#F59E0B', '#EDE9FE', '#A78BFA'];
+            for (let i = 0; i < 40; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-piece';
+                const size = Math.random() * 8 + 6;
+                el.style.width = `${size}px`;
+                el.style.height = `${size}px`;
+                el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.animationDuration = `${Math.random() * 2 + 2}s`;
+                el.style.animationDelay = `${Math.random() * 0.4}s`;
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4500);
+            }
+        }
+
+        // Start App
+        initApp();
+    </script>
+</body>
+</html>
