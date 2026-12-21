@@ -247,17 +247,16 @@
         document.getElementById('input-personal-pin').value = '';
         showView('view-search');
     };
-
+function isParticipantDrawn(name) {
+    if (roomData?.revealed && roomData.revealed[name]) return true;
+    if (roomData && roomData[`revealed.${name}`]) return true;
+    return false;
+}
     function updateDrawProgress() {
-        const drawnCount = Object.values(roomData.revealed || {}).filter(Boolean).length;
-        document.getElementById('draw-progress-pill').textContent = `${drawnCount} / ${PARTICIPANTS.length} Drawn`;
-        document.getElementById('admin-drawn-summary').textContent = `${drawnCount} Drawn`;
-    }
-
-    window.debouncedRenderList = function() {
-        clearTimeout(searchTimer);
-        searchTimer = setTimeout(renderParticipantList, 120);
-    };
+    const drawnCount = PARTICIPANTS.filter(isParticipantDrawn).length;
+    document.getElementById('draw-progress-pill').textContent = `${drawnCount} / ${PARTICIPANTS.length} Drawn`;
+    document.getElementById('admin-drawn-summary').textContent = `${drawnCount} Drawn`;
+}
 
     function renderParticipantList() {
         const query = (document.getElementById('search-participant-input').value || '').trim().toLowerCase();
@@ -269,7 +268,7 @@
         }
         const frag = document.createDocumentFragment();
         filtered.forEach(name => {
-            const isDrawn = !!(roomData.revealed && roomData.revealed[name]);
+            const isDrawn = isParticipantDrawn(name);
             const hasPin = !!(roomData.pins && roomData.pins[name]);
             const btn = document.createElement('button');
             btn.type = 'button';
