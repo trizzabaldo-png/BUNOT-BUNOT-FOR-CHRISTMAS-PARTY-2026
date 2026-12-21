@@ -309,7 +309,7 @@ function isParticipantDrawn(name) {
             if (enteredPin !== existingPin) return showToast("Wrong PIN! Try again.");
         } else if (enteredPin.length > 0) {
             if (!/^\d{4}$/.test(enteredPin)) return showToast("PIN must be exactly 4 digits.");
-            await updateDoc(roomRef, { [`pins.${selectedParticipant}`]: enteredPin });
+            await setDoc(roomRef, { pins: { [selectedParticipant]: enteredPin } }, { merge: true });
             showToast("Personal PIN saved!");
         }
         openBunotView();
@@ -317,7 +317,7 @@ function isParticipantDrawn(name) {
 
     function openBunotView() {
         document.getElementById('bunot-user-name').textContent = selectedParticipant;
-        const isDrawn = !!(roomData.revealed && roomData.revealed[selectedParticipant]);
+        const isDrawn = isParticipantDrawn(selectedParticipant);
         document.getElementById('bunot-before-reveal').classList.toggle('hidden', isDrawn);
         document.getElementById('bunot-after-reveal').classList.toggle('hidden', !isDrawn);
         if (isDrawn) showRevealContent();
@@ -330,7 +330,7 @@ function isParticipantDrawn(name) {
     showRevealContent();
     showToast("Nabunotan na!");
     try {
-        await updateDoc(roomRef, { [`revealed.${selectedParticipant}`]: true });
+        await setDoc(roomRef, { revealed: { [selectedParticipant]: true } }, { merge: true });
     } catch (err) {
         console.error(err);
         showToast("Na-reveal na, pero i-check ang Firestore sync.");
@@ -360,7 +360,7 @@ function showRevealContent() {
     window.saveMyWishlist = async function() {
         if (!selectedParticipant) return;
         const val = document.getElementById('input-my-wishlist').value.trim();
-        await updateDoc(roomRef, { [`wishlists.${selectedParticipant}`]: val });
+        await setDoc(roomRef, { wishlists: { [selectedParticipant]: val } }, { merge: true });
         showToast("Wishlist saved!");
     };
 
