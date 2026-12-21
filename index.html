@@ -167,272 +167,296 @@
         <span id="toast-message" class="text-sm font-semibold">Notification</span>
     </div>
 
-    <script>
-        const PARTICIPANTS = [
-            "Jay Cyrus M. Abaster","Jhovany O. Aceberos","Janice M. Achas","Steven V. Acompañado Jr.","Leandro E. Aller Jr.",
-            "Sheila Alqueno","Sheillo B. Alqueno","Kristel Marie D. Bahunsua","Faulynn Mae Baisac","Janine M. Balolong",
-            "Gail Lorrainne Basio","Ianna Kate M. Bendulo","Rowena Mae Bucani Beni","Aisha C. Binaton","Norman Gonzaga Biton",
-            "Ivan G. Bruno","Ulysses E. Bruno","Carl Paul E. Bucani","David E. Bucani","Mark Deo E. Bucani",
-            "Joy Pebe M. Busgano","Angelica H. Cabasag","Cheyne Mark L. Cabilin","Cevrian Brent E. Cañada","Mae Jade Princess V. Canubas",
-            "Veatrix Princess S. Castillano","Stephanie Nicole N. Celocia","Hezekia Janine A. Darondos","Norlan John N. Diasana","Mekyle Duga",
-            "Jeciel G. Elizalde","Jennifer Escol","Althea Yollymie Cereckhit Florendo Gino","John Michaelangelo Raphael M. Guiñeta","Amiel Brylle A. Hindang",
-            "Meagan Lois Jonia","Katherine Joy C. Lapiz","Alyssa Carmella O. Latorre","Margareth Kyle A. Limpangog","Ronald Jay T. Llanos",
-            "Jamielyn P. Lopez","Mark Gil N. Luchavez","Cheska Kate A. Mangas","Jerald Manguilimotan","Ivan Rey Marabiles",
-            "Rockie Franzeil Z. Maramba","Honey Yuri C. Marcellana","Mark Vincent Pacomo Mariano","Aryana P. Merida","Tahanon Samano Montecellanos",
-            "Johnder Armero Morales","Princess B. Muaña","Heart Chiskaye R. Nemenio","Jackson S. Ningasca","Kenneth G. Nupat",
-            "Leonilo A. Ortizano","Andrea Cadiz Pabia","Kyla Samantha L. Paeldin","Myka Jewel Miche N. Pama","Selena Charice N. Pama",
-            "Shirley Rozylle Lao Pormento","Rhea Gen P. Prado","Celirino L. Rabago Jr.","Wynnz Marrionne L. Regidor","Johann Carl A. Rodrigo",
-            "Louie Jhay Saljay","Daniella R. Samsaman","Juanna Marie C. Saratan","Jules David C. Saratan","Vil Miles Pajarillo Sinday",
-            "Julia Mhae D. Sumbo","Dominic R. Tajores","John Denver A. Tripoli","Leighnad Enree O. Ulvinar","Nikki Gil Competente Villadares",
-            "Arestales, Khyla","Baldo, Trizza Key","Coliao, Jay Jomari Kent"
-        ];
-        const MASTER_ADMIN_PIN = "071796";
-        const STORAGE_KEY = "bunot_bunot_2026_state_v1";
 
-        function generateDerangement(names) {
-            const receivers = [...names];
-            for (let i = receivers.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [receivers[i], receivers[j]] = [receivers[j], receivers[i]];
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCNPcBqb5KSUkTyvLK9zkRBPwvmWeZx4xs",
+        authDomain: "altar-servers-awards-2026.firebaseapp.com",
+        projectId: "altar-servers-awards-2026",
+        storageBucket: "altar-servers-awards-2026.firebasestorage.app",
+        messagingSenderId: "197856274889",
+        appId: "1:197856274889:web:5b30ead6c33ba0ab42e018"
+    };
+
+    const PARTICIPANTS = [
+        "Jay Cyrus M. Abaster","Jhovany O. Aceberos","Janice M. Achas","Steven V. Acompañado Jr.","Leandro E. Aller Jr.",
+        "Sheila Alqueno","Sheillo B. Alqueno","Kristel Marie D. Bahunsua","Faulynn Mae Baisac","Janine M. Balolong",
+        "Gail Lorrainne Basio","Ianna Kate M. Bendulo","Rowena Mae Bucani Beni","Aisha C. Binaton","Norman Gonzaga Biton",
+        "Ivan G. Bruno","Ulysses E. Bruno","Carl Paul E. Bucani","David E. Bucani","Mark Deo E. Bucani",
+        "Joy Pebe M. Busgano","Angelica H. Cabasag","Cheyne Mark L. Cabilin","Cevrian Brent E. Cañada","Mae Jade Princess V. Canubas",
+        "Veatrix Princess S. Castillano","Stephanie Nicole N. Celocia","Hezekia Janine A. Darondos","Norlan John N. Diasana","Mekyle Duga",
+        "Jeciel G. Elizalde","Jennifer Escol","Althea Yollymie Cereckhit Florendo Gino","John Michaelangelo Raphael M. Guiñeta","Amiel Brylle A. Hindang",
+        "Meagan Lois Jonia","Katherine Joy C. Lapiz","Alyssa Carmella O. Latorre","Margareth Kyle A. Limpangog","Ronald Jay T. Llanos",
+        "Jamielyn P. Lopez","Mark Gil N. Luchavez","Cheska Kate A. Mangas","Jerald Manguilimotan","Ivan Rey Marabiles",
+        "Rockie Franzeil Z. Maramba","Honey Yuri C. Marcellana","Mark Vincent Pacomo Mariano","Aryana P. Merida","Tahanon Samano Montecellanos",
+        "Johnder Armero Morales","Princess B. Muaña","Heart Chiskaye R. Nemenio","Jackson S. Ningasca","Kenneth G. Nupat",
+        "Leonilo A. Ortizano","Andrea Cadiz Pabia","Kyla Samantha L. Paeldin","Myka Jewel Miche N. Pama","Selena Charice N. Pama",
+        "Shirley Rozylle Lao Pormento","Rhea Gen P. Prado","Celirino L. Rabago Jr.","Wynnz Marrionne L. Regidor","Johann Carl A. Rodrigo",
+        "Louie Jhay Saljay","Daniella R. Samsaman","Juanna Marie C. Saratan","Jules David C. Saratan","Vil Miles Pajarillo Sinday",
+        "Julia Mhae D. Sumbo","Dominic R. Tajores","John Denver A. Tripoli","Leighnad Enree O. Ulvinar","Nikki Gil Competente Villadares",
+        "Arestales, Khyla","Baldo, Trizza Key","Coliao, Jay Jomari Kent"
+    ];
+    const MASTER_ADMIN_PIN = "071796";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const roomRef = doc(db, "exchange_rooms", "main_exchange_gift_2026");
+
+    let roomData = { assignments: {}, revealed: {}, pins: {}, wishlists: {} };
+    let selectedParticipant = null;
+    let adminShowPairings = false;
+    let searchTimer = null;
+    let toastTimer = null;
+
+    function generateDerangement(names) {
+        const receivers = [...names];
+        for (let i = receivers.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [receivers[i], receivers[j]] = [receivers[j], receivers[i]];
+        }
+        for (let i = 0; i < names.length; i++) {
+            if (names[i] === receivers[i]) {
+                const swapIdx = (i + 1) % names.length;
+                [receivers[i], receivers[swapIdx]] = [receivers[swapIdx], receivers[i]];
             }
-            for (let i = 0; i < names.length; i++) {
-                if (names[i] === receivers[i]) {
-                    const swapIdx = (i + 1) % names.length;
-                    [receivers[i], receivers[swapIdx]] = [receivers[swapIdx], receivers[i]];
-                }
-            }
-            const assignments = {};
-            names.forEach((n, i) => { assignments[n] = receivers[i]; });
-            return assignments;
         }
+        const assignments = {};
+        names.forEach((n, i) => { assignments[n] = receivers[i]; });
+        return assignments;
+    }
 
-        function loadState() {
-            try {
-                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-                if (saved && saved.assignments) return saved;
-            } catch (_) {}
-            const fresh = { assignments: generateDerangement(PARTICIPANTS), revealed: {}, pins: {}, wishlists: {} };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
-            return fresh;
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-message').textContent = message;
+        toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4'), 2600);
+    }
+
+    function showView(viewId) {
+        ['view-search', 'view-pin', 'view-bunot', 'view-admin'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        document.getElementById(viewId).classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.goBackToSearch = function() {
+        selectedParticipant = null;
+        document.getElementById('input-personal-pin').value = '';
+        showView('view-search');
+    };
+
+    function updateDrawProgress() {
+        const drawnCount = Object.values(roomData.revealed || {}).filter(Boolean).length;
+        document.getElementById('draw-progress-pill').textContent = `${drawnCount} / ${PARTICIPANTS.length} Drawn`;
+        document.getElementById('admin-drawn-summary').textContent = `${drawnCount} Drawn`;
+    }
+
+    window.debouncedRenderList = function() {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(renderParticipantList, 120);
+    };
+
+    function renderParticipantList() {
+        const query = (document.getElementById('search-participant-input').value || '').trim().toLowerCase();
+        const container = document.getElementById('participant-list-container');
+        const filtered = PARTICIPANTS.filter(name => name.toLowerCase().includes(query));
+        if (!filtered.length) {
+            container.innerHTML = `<div class="text-center py-6 text-sm text-slate-400">No matching name found.</div>`;
+            return;
         }
+        const frag = document.createDocumentFragment();
+        filtered.forEach(name => {
+            const isDrawn = !!(roomData.revealed && roomData.revealed[name]);
+            const hasPin = !!(roomData.pins && roomData.pins[name]);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.onclick = () => selectParticipant(name);
+            btn.className = "w-full text-left px-4 py-3 rounded-2xl border border-violet-100 hover:border-royal-light bg-lilac-bg/40 hover:bg-lavender-soft flex items-center justify-between gap-2";
+            const nameSpan = document.createElement('span');
+            nameSpan.className = "font-semibold text-sm sm:text-base text-slate-800 truncate";
+            nameSpan.textContent = name;
+            const badges = document.createElement('div');
+            badges.className = "flex items-center gap-1.5 shrink-0";
+            badges.innerHTML = `${hasPin ? '<span class="text-[10px] font-bold bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded">PIN</span>' : ''}` +
+                (isDrawn
+                    ? '<span class="text-[11px] font-bold bg-royal-purple/10 text-royal-purple px-2 py-0.5 rounded-full">Drawn</span>'
+                    : '<span class="text-[11px] font-bold bg-gold-light text-plum-dark px-2 py-0.5 rounded-full">Tap to draw</span>');
+            btn.append(nameSpan, badges);
+            frag.appendChild(btn);
+        });
+        container.replaceChildren(frag);
+    }
 
-        let roomData = loadState();
-        let selectedParticipant = null;
-        let adminShowPairings = false;
-        let searchTimer = null;
-        let toastTimer = null;
+    function selectParticipant(name) {
+        selectedParticipant = name;
+        const existingPin = roomData.pins && roomData.pins[name];
+        document.getElementById('input-personal-pin').value = '';
+        document.getElementById('pin-view-name').textContent = name;
+        document.getElementById('pin-view-subtitle').textContent = existingPin
+            ? "Protected ni nga name. I-enter imong personal 4-digit PIN aron ma-open."
+            : "Set an optional 4-digit PIN para walay lain maka-lili kung kinsa imong nabunotan!";
+        document.getElementById('pin-skip-note').classList.toggle('hidden', !!existingPin);
+        showView('view-pin');
+    }
 
-        function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(roomData)); }
-
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = message;
-            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4'), 2600);
+    window.handlePersonalPinSubmit = async function() {
+        if (!selectedParticipant) return;
+        const enteredPin = document.getElementById('input-personal-pin').value.trim();
+        const existingPin = roomData.pins && roomData.pins[selectedParticipant];
+        if (existingPin) {
+            if (enteredPin !== existingPin) return showToast("Wrong PIN! Try again.");
+        } else if (enteredPin.length > 0) {
+            if (!/^\d{4}$/.test(enteredPin)) return showToast("PIN must be exactly 4 digits.");
+            await updateDoc(roomRef, { [`pins.${selectedParticipant}`]: enteredPin });
+            showToast("Personal PIN saved!");
         }
+        openBunotView();
+    };
 
-        function showView(viewId) {
-            ['view-search', 'view-pin', 'view-bunot', 'view-admin'].forEach(id => document.getElementById(id).classList.add('hidden'));
-            document.getElementById(viewId).classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+    function openBunotView() {
+        document.getElementById('bunot-user-name').textContent = selectedParticipant;
+        const isDrawn = !!(roomData.revealed && roomData.revealed[selectedParticipant]);
+        document.getElementById('bunot-before-reveal').classList.toggle('hidden', isDrawn);
+        document.getElementById('bunot-after-reveal').classList.toggle('hidden', !isDrawn);
+        if (isDrawn) showRevealContent();
+        showView('view-bunot');
+    }
+
+    window.triggerBunotReveal = async function() {
+        if (!selectedParticipant) return;
+        await updateDoc(roomRef, { [`revealed.${selectedParticipant}`]: true });
+        showToast("Nabunotan na!");
+    };
+
+    function showRevealContent() {
+        const receiver = (roomData.assignments && roomData.assignments[selectedParticipant]) || "---";
+        document.getElementById('bunot-before-reveal').classList.add('hidden');
+        document.getElementById('bunot-after-reveal').classList.remove('hidden');
+        document.getElementById('reveal-receiver-name').textContent = receiver;
+        document.getElementById('reveal-receiver-short').textContent = receiver;
+        document.getElementById('input-my-wishlist').value = (roomData.wishlists && roomData.wishlists[selectedParticipant]) || '';
+        const wishlistText = (roomData.wishlists && roomData.wishlists[receiver]) || '';
+        const el = document.getElementById('reveal-receiver-wishlist');
+        if (wishlistText.trim()) {
+            el.textContent = `"${wishlistText}"`;
+            el.className = "text-sm font-semibold text-royal-purple";
+        } else {
+            el.textContent = "Wala pa siyay gi-add nga wishlist. Suggested gift: Serving Essentials (white t-shirt, palda, pants, black shoes, medjas, hair spray, hair net, etc.).";
+            el.className = "text-slate-500 text-sm italic";
         }
+    }
 
-        function goBackToSearch() {
-            selectedParticipant = null;
-            document.getElementById('input-personal-pin').value = '';
-            showView('view-search');
+    window.saveMyWishlist = async function() {
+        if (!selectedParticipant) return;
+        const val = document.getElementById('input-my-wishlist').value.trim();
+        await updateDoc(roomRef, { [`wishlists.${selectedParticipant}`]: val });
+        showToast("Wishlist saved!");
+    };
+
+    window.openAdminModal = function() {
+        document.getElementById('input-admin-pin').value = '';
+        document.getElementById('modal-admin-pin').classList.remove('hidden');
+        document.getElementById('input-admin-pin').focus();
+    };
+    window.closeAdminModal = function() { document.getElementById('modal-admin-pin').classList.add('hidden'); };
+    window.verifyAdminPin = function() {
+        if (document.getElementById('input-admin-pin').value.trim() === MASTER_ADMIN_PIN) {
+            closeAdminModal();
+            renderAdminList();
+            showView('view-admin');
+        } else {
+            showToast("Incorrect organizer PIN.");
         }
-
-        function updateDrawProgress() {
-            const drawnCount = Object.values(roomData.revealed || {}).filter(Boolean).length;
-            document.getElementById('draw-progress-pill').textContent = `${drawnCount} / ${PARTICIPANTS.length} Drawn`;
-            document.getElementById('admin-drawn-summary').textContent = `${drawnCount} Drawn`;
-        }
-
-        function debouncedRenderList() {
-            clearTimeout(searchTimer);
-            searchTimer = setTimeout(renderParticipantList, 120);
-        }
-
-        function renderParticipantList() {
-            const query = (document.getElementById('search-participant-input').value || '').trim().toLowerCase();
-            const container = document.getElementById('participant-list-container');
-            const filtered = PARTICIPANTS.filter(name => name.toLowerCase().includes(query));
-            if (!filtered.length) {
-                container.innerHTML = `<div class="text-center py-6 text-sm text-slate-400">No matching name found.</div>`;
-                return;
-            }
-            const frag = document.createDocumentFragment();
-            filtered.forEach(name => {
-                const isDrawn = !!(roomData.revealed && roomData.revealed[name]);
-                const hasPin = !!(roomData.pins && roomData.pins[name]);
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.onclick = () => selectParticipant(name);
-                btn.className = "w-full text-left px-4 py-3 rounded-2xl border border-violet-100 hover:border-royal-light bg-lilac-bg/40 hover:bg-lavender-soft flex items-center justify-between gap-2";
-                const nameSpan = document.createElement('span');
-                nameSpan.className = "font-semibold text-sm sm:text-base text-slate-800 truncate";
-                nameSpan.textContent = name;
-                const badges = document.createElement('div');
-                badges.className = "flex items-center gap-1.5 shrink-0";
-                badges.innerHTML = `${hasPin ? '<span class="text-[10px] font-bold bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded">PIN</span>' : ''}` +
-                    (isDrawn
-                        ? '<span class="text-[11px] font-bold bg-royal-purple/10 text-royal-purple px-2 py-0.5 rounded-full">Drawn</span>'
-                        : '<span class="text-[11px] font-bold bg-gold-light text-plum-dark px-2 py-0.5 rounded-full">Tap to draw</span>');
-                btn.append(nameSpan, badges);
-                frag.appendChild(btn);
-            });
-            container.replaceChildren(frag);
-        }
-
-        function selectParticipant(name) {
-            selectedParticipant = name;
-            const existingPin = roomData.pins && roomData.pins[name];
-            document.getElementById('input-personal-pin').value = '';
-            document.getElementById('pin-view-name').textContent = name;
-            document.getElementById('pin-view-subtitle').textContent = existingPin
-                ? "Protected ni nga name. I-enter imong personal 4-digit PIN aron ma-open."
-                : "Set an optional 4-digit PIN para walay lain maka-lili kung kinsa imong nabunotan!";
-            document.getElementById('pin-skip-note').classList.toggle('hidden', !!existingPin);
-            showView('view-pin');
-        }
-
-        function handlePersonalPinSubmit() {
-            if (!selectedParticipant) return;
-            const enteredPin = document.getElementById('input-personal-pin').value.trim();
-            const existingPin = roomData.pins && roomData.pins[selectedParticipant];
-            if (existingPin) {
-                if (enteredPin !== existingPin) return showToast("Wrong PIN! Try again.");
-            } else if (enteredPin.length > 0) {
-                if (!/^\d{4}$/.test(enteredPin)) return showToast("PIN must be exactly 4 digits.");
-                roomData.pins[selectedParticipant] = enteredPin;
-                saveState();
-                showToast("Personal PIN saved!");
-            }
-            openBunotView();
-        }
-
-        function openBunotView() {
-            document.getElementById('bunot-user-name').textContent = selectedParticipant;
-            const isDrawn = !!(roomData.revealed && roomData.revealed[selectedParticipant]);
-            document.getElementById('bunot-before-reveal').classList.toggle('hidden', isDrawn);
-            document.getElementById('bunot-after-reveal').classList.toggle('hidden', !isDrawn);
-            if (isDrawn) showRevealContent();
-            showView('view-bunot');
-        }
-
-        function triggerBunotReveal() {
-            if (!selectedParticipant) return;
-            roomData.revealed[selectedParticipant] = true;
-            saveState();
-            updateDrawProgress();
-            renderParticipantList();
-            showRevealContent();
-            showToast("Nabunotan na!");
-        }
-
-        function showRevealContent() {
-            const receiver = roomData.assignments[selectedParticipant] || "---";
-            document.getElementById('bunot-before-reveal').classList.add('hidden');
-            document.getElementById('bunot-after-reveal').classList.remove('hidden');
-            document.getElementById('reveal-receiver-name').textContent = receiver;
-            document.getElementById('reveal-receiver-short').textContent = receiver;
-            document.getElementById('input-my-wishlist').value = (roomData.wishlists && roomData.wishlists[selectedParticipant]) || '';
-            const wishlistText = (roomData.wishlists && roomData.wishlists[receiver]) || '';
-            const el = document.getElementById('reveal-receiver-wishlist');
-            if (wishlistText.trim()) {
-                el.textContent = `"${wishlistText}"`;
-                el.className = "text-sm font-semibold text-royal-purple";
+    };
+    window.closeAdminPanel = function() { adminShowPairings = false; showView('view-search'); };
+    window.toggleAdminPairings = function() {
+        adminShowPairings = !adminShowPairings;
+        const btn = document.getElementById('btn-toggle-pairings');
+        btn.textContent = adminShowPairings ? 'Visible' : 'Hidden';
+        btn.className = adminShowPairings
+            ? 'bg-royal-purple text-white font-bold text-xs px-4 py-2 rounded-full'
+            : 'bg-slate-200 text-slate-700 font-bold text-xs px-4 py-2 rounded-full';
+        renderAdminList();
+    };
+    window.adminShuffleDraw = async function() {
+        await setDoc(roomRef, {
+            assignments: generateDerangement(PARTICIPANTS),
+            revealed: {},
+            pins: {},
+            wishlists: roomData.wishlists || {},
+            updatedAt: new Date().toISOString()
+        });
+        showToast("All 78 participants re-shuffled!");
+    };
+    async function adminResetSingleParticipant(name) {
+        const revealed = { ...(roomData.revealed || {}) };
+        const pins = { ...(roomData.pins || {}) };
+        delete revealed[name];
+        delete pins[name];
+        await updateDoc(roomRef, { revealed, pins });
+        showToast(`Reset draw for ${name}`);
+    }
+    function renderAdminList() {
+        const container = document.getElementById('admin-participants-list');
+        const frag = document.createDocumentFragment();
+        PARTICIPANTS.forEach((name, idx) => {
+            const isDrawn = !!(roomData.revealed && roomData.revealed[name]);
+            const target = (roomData.assignments && roomData.assignments[name]) || '—';
+            const row = document.createElement('div');
+            row.className = "py-3 flex flex-wrap items-center justify-between gap-2 text-sm";
+            row.innerHTML = `<div class="min-w-0 flex-1"><div class="font-semibold text-slate-800 truncate">${idx + 1}. ${name}</div>${adminShowPairings ? `<div class="text-xs text-royal-purple font-medium mt-0.5">→ Picked: <strong>${target}</strong></div>` : ''}</div>`;
+            const right = document.createElement('div');
+            right.className = "flex items-center gap-2 shrink-0";
+            if (isDrawn) {
+                const resetBtn = document.createElement('button');
+                resetBtn.type = 'button';
+                resetBtn.className = "text-[11px] font-bold text-slate-500 hover:text-royal-purple underline";
+                resetBtn.textContent = "Reset";
+                resetBtn.onclick = () => adminResetSingleParticipant(name);
+                right.innerHTML = `<span class="text-[11px] font-bold bg-royal-purple text-white px-2.5 py-0.5 rounded-full">Drawn</span>`;
+                right.appendChild(resetBtn);
             } else {
-                el.textContent = "Wala pa siyay gi-add nga wishlist. Suggested gift: Serving Essentials (white t-shirt, palda, pants, black shoes, medjas, hair spray, hair net, etc.).";
-                el.className = "text-slate-500 text-sm italic";
+                right.innerHTML = `<span class="text-[11px] font-bold bg-slate-100 text-slate-500 px-2.5 py-0.5 rounded-full">Pending</span>`;
             }
-        }
+            row.appendChild(right);
+            frag.appendChild(row);
+        });
+        container.replaceChildren(frag);
+    }
+    window.copyInviteMessage = function() {
+        const msg = `Bunot-bunot for Christmas Party\nSuggested Gift Theme: Serving Essentials (white t-shirt, palda, pants, black shoes, medjas, hair spray, hair net, etc.)\n${window.location.href}`;
+        navigator.clipboard?.writeText(msg).then(() => showToast("Invite link copied!")).catch(() => showToast("Copy failed."));
+    };
 
-        function saveMyWishlist() {
-            if (!selectedParticipant) return;
-            roomData.wishlists[selectedParticipant] = document.getElementById('input-my-wishlist').value.trim();
-            saveState();
-            showToast("Wishlist saved!");
-        }
-
-        function openAdminModal() {
-            document.getElementById('input-admin-pin').value = '';
-            document.getElementById('modal-admin-pin').classList.remove('hidden');
-            document.getElementById('input-admin-pin').focus();
-        }
-        function closeAdminModal() { document.getElementById('modal-admin-pin').classList.add('hidden'); }
-        function verifyAdminPin() {
-            if (document.getElementById('input-admin-pin').value.trim() === MASTER_ADMIN_PIN) {
-                closeAdminModal();
-                renderAdminList();
-                showView('view-admin');
-            } else {
-                showToast("Incorrect organizer PIN.");
-            }
-        }
-        function closeAdminPanel() { adminShowPairings = false; showView('view-search'); }
-        function toggleAdminPairings() {
-            adminShowPairings = !adminShowPairings;
-            const btn = document.getElementById('btn-toggle-pairings');
-            btn.textContent = adminShowPairings ? 'Visible' : 'Hidden';
-            btn.className = adminShowPairings
-                ? 'bg-royal-purple text-white font-bold text-xs px-4 py-2 rounded-full'
-                : 'bg-slate-200 text-slate-700 font-bold text-xs px-4 py-2 rounded-full';
-            renderAdminList();
-        }
-        function adminShuffleDraw() {
-            roomData = { assignments: generateDerangement(PARTICIPANTS), revealed: {}, pins: {}, wishlists: roomData.wishlists || {} };
-            saveState();
-            updateDrawProgress();
-            renderParticipantList();
-            renderAdminList();
-            showToast("All 78 participants re-shuffled!");
-        }
-        function adminResetSingleParticipant(name) {
-            delete roomData.revealed[name];
-            delete roomData.pins[name];
-            saveState();
-            updateDrawProgress();
-            renderParticipantList();
-            renderAdminList();
-            showToast(`Reset draw for ${name}`);
-        }
-        function renderAdminList() {
-            const container = document.getElementById('admin-participants-list');
-            const frag = document.createDocumentFragment();
-            PARTICIPANTS.forEach((name, idx) => {
-                const isDrawn = !!(roomData.revealed && roomData.revealed[name]);
-                const target = roomData.assignments[name] || '—';
-                const row = document.createElement('div');
-                row.className = "py-3 flex flex-wrap items-center justify-between gap-2 text-sm";
-                row.innerHTML = `<div class="min-w-0 flex-1"><div class="font-semibold text-slate-800 truncate">${idx + 1}. ${name}</div>${adminShowPairings ? `<div class="text-xs text-royal-purple font-medium mt-0.5">→ Picked: <strong>${target}</strong></div>` : ''}</div>`;
-                const right = document.createElement('div');
-                right.className = "flex items-center gap-2 shrink-0";
-                if (isDrawn) {
-                    const resetBtn = document.createElement('button');
-                    resetBtn.type = 'button';
-                    resetBtn.className = "text-[11px] font-bold text-slate-500 hover:text-royal-purple underline";
-                    resetBtn.textContent = "Reset";
-                    resetBtn.onclick = () => adminResetSingleParticipant(name);
-                    right.innerHTML = `<span class="text-[11px] font-bold bg-royal-purple text-white px-2.5 py-0.5 rounded-full">Drawn</span>`;
-                    right.appendChild(resetBtn);
-                } else {
-                    right.innerHTML = `<span class="text-[11px] font-bold bg-slate-100 text-slate-500 px-2.5 py-0.5 rounded-full">Pending</span>`;
-                }
-                row.appendChild(right);
-                frag.appendChild(row);
-            });
-            container.replaceChildren(frag);
-        }
-        function copyInviteMessage() {
-            const msg = `Bunot-bunot for Christmas Party\nSuggested Gift Theme: Serving Essentials (white t-shirt, palda, pants, black shoes, medjas, hair spray, hair net, etc.)\n${window.location.href}`;
-            navigator.clipboard?.writeText(msg).then(() => showToast("Invite link copied!")).catch(() => showToast("Copy failed."));
-        }
-
-        updateDrawProgress();
+    async function initFirestoreRoom() {
         renderParticipantList();
-    </script>
+        const snap = await getDoc(roomRef);
+        if (!snap.exists()) {
+            await setDoc(roomRef, {
+                assignments: generateDerangement(PARTICIPANTS),
+                revealed: {},
+                pins: {},
+                wishlists: {},
+                updatedAt: new Date().toISOString()
+            });
+        }
+        onSnapshot(roomRef, (docSnap) => {
+            if (!docSnap.exists()) return;
+            roomData = docSnap.data();
+            updateDrawProgress();
+            renderParticipantList();
+            if (!document.getElementById('view-admin').classList.contains('hidden')) renderAdminList();
+            if (selectedParticipant && !document.getElementById('view-bunot').classList.contains('hidden')) openBunotView();
+        }, (err) => {
+            console.error(err);
+            showToast("Firestore sync error — check Rules.");
+        });
+    }
+
+    initFirestoreRoom();
+</script>
 </body>
 </html>
