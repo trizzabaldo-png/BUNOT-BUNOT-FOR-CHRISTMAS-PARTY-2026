@@ -326,28 +326,37 @@
     }
 
     window.triggerBunotReveal = async function() {
-        if (!selectedParticipant) return;
+    if (!selectedParticipant) return;
+    roomData.revealed = { ...(roomData.revealed || {}), [selectedParticipant]: true };
+    showRevealContent();
+    showToast("Nabunotan na!");
+    try {
         await updateDoc(roomRef, { [`revealed.${selectedParticipant}`]: true });
-        showToast("Nabunotan na!");
-    };
-
-    function showRevealContent() {
-        const receiver = (roomData.assignments && roomData.assignments[selectedParticipant]) || "---";
-        document.getElementById('bunot-before-reveal').classList.add('hidden');
-        document.getElementById('bunot-after-reveal').classList.remove('hidden');
-        document.getElementById('reveal-receiver-name').textContent = receiver;
-        document.getElementById('reveal-receiver-short').textContent = receiver;
-        document.getElementById('input-my-wishlist').value = (roomData.wishlists && roomData.wishlists[selectedParticipant]) || '';
-        const wishlistText = (roomData.wishlists && roomData.wishlists[receiver]) || '';
-        const el = document.getElementById('reveal-receiver-wishlist');
-        if (wishlistText.trim()) {
-            el.textContent = `"${wishlistText}"`;
-            el.className = "text-sm font-semibold text-royal-purple";
-        } else {
-            el.textContent = "Wala pa siyay gi-add nga wishlist. Suggested gift: Serving Essentials (white t-shirt, palda, pants, black shoes, medjas, hair spray, hair net, etc.).";
-            el.className = "text-slate-500 text-sm italic";
-        }
+    } catch (err) {
+        console.error(err);
+        showToast("Na-reveal na, pero i-check ang Firestore sync.");
     }
+};
+
+function showRevealContent() {
+    const receiver = (roomData.assignments && roomData.assignments[selectedParticipant]) || "Wala pa na-assign (i-shuffle sa Admin)";
+    document.getElementById('bunot-before-reveal').classList.add('hidden');
+    document.getElementById('bunot-after-reveal').classList.remove('hidden');
+    document.getElementById('reveal-receiver-name').textContent = receiver;
+    document.getElementById('reveal-receiver-short').textContent = receiver;
+    document.getElementById('input-my-wishlist').value = (roomData.wishlists && roomData.wishlists[selectedParticipant]) || '';
+
+    const wishlistText = (roomData.wishlists && roomData.wishlists[receiver]) || '';
+    const el = document.getElementById('reveal-receiver-wishlist');
+    if (wishlistText.trim()) {
+        el.textContent = `"${wishlistText}"`;
+        el.className = "text-sm font-semibold text-royal-purple";
+    } else {
+        el.textContent = "Wala pa siyay gi-add nga wishlist. Suggested gift: Serving Essentials (white t-shirt, palda, pants, black shoes, medjas, hair spray, hair net, etc.).";
+        el.className = "text-slate-500 text-sm italic";
+    }
+}
+        
 
     window.saveMyWishlist = async function() {
         if (!selectedParticipant) return;
